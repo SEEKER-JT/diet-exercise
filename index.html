@@ -1,0 +1,263 @@
+```html
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ダイエットの教科書 -運動編-</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Tailwind Custom Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#5E88A6',
+                        background: '#F5F5F7',
+                        surface: '#FFFFFF',
+                        textMain: '#1D1D1F',
+                        textSub: '#86868B'
+                    },
+                    fontFamily: {
+                        sans: [
+                            '-apple-system', 'BlinkMacSystemFont', '"SF Pro Text"', 
+                            '"Helvetica Neue"', 'Arial', '"Hiragino Kaku Gothic ProN"', 
+                            '"Hiragino Sans"', 'Meiryo', 'sans-serif'
+                        ],
+                    },
+                    boxShadow: {
+                        'apple': '0 4px 24px rgba(0, 0, 0, 0.04)',
+                        'apple-hover': '0 8px 32px rgba(0, 0, 0, 0.08)',
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body {
+            background-color: var(--color-background, #F5F5F7);
+            color: var(--color-textMain, #1D1D1F);
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        .glass-header {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+        }
+        /* Hide default detail marker */
+        details > summary::-webkit-details-marker {
+            display: none;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased text-textMain bg-background leading-relaxed selection:bg-primary selection:text-white pb-24">
+
+    <!-- Navigation / Header -->
+    <header class="fixed top-0 w-full z-50 glass-header border-b border-gray-200/50">
+        <div class="max-w-5xl mx-auto px-6 h-16 flex items-center justify-between">
+            <div class="font-bold text-xl tracking-tight text-primary flex items-center gap-2">
+                <i data-lucide="activity" class="w-6 h-6"></i>
+                ダイエットの教科書
+            </div>
+            <nav class="hidden md:flex gap-6 text-sm font-medium text-textSub">
+                <a href="#why" class="hover:text-primary transition-colors">不可欠な理由</a>
+                <a href="#method" class="hover:text-primary transition-colors">最適な運動法</a>
+                <a href="#tips" class="hover:text-primary transition-colors">成功の秘訣</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="pt-32 pb-16 px-6 max-w-4xl mx-auto text-center">
+        <h1 class="text-4xl md:text-6xl font-bold tracking-tight mb-6 leading-tight">
+            ダイエットの教科書<br>
+            <span class="text-primary">-運動編-</span>
+        </h1>
+        <p class="text-xl text-textSub mb-8 max-w-2xl mx-auto">
+            ダイエットは食事制限だけではありません。<br class="hidden md:block">
+            「バランス良く食べてしっかり動く」ための、科学に基づいた最新の運動ガイド。
+        </p>
+        <div class="inline-flex items-center gap-2 bg-primary/10 text-primary px-6 py-3 rounded-full font-semibold text-lg">
+            <i data-lucide="info" class="w-5 h-5"></i>
+            体重を落とす＝食事 ／ 見た目と健康＝運動
+        </div>
+    </section>
+
+    <main class="max-w-5xl mx-auto px-6 space-y-24">
+
+        <!-- Section 1: Why Exercise? -->
+        <section id="why" class="scroll-mt-24">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold tracking-tight mb-4">なぜ、運動が不可欠なのか</h2>
+                <p class="text-textSub">カロリー制限のみのダイエットが引き起こす3つのリスク</p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-6">
+                <!-- Card 1 -->
+                <div class="bg-surface p-8 rounded-3xl shadow-apple hover:shadow-apple-hover transition-shadow">
+                    <div class="w-12 h-12 bg-red-100 text-red-500 rounded-2xl flex items-center justify-center mb-6">
+                        <i data-lucide="refresh-ccw" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">リバウンド</h3>
+                    <p class="text-textSub text-sm">食事制限のみで減った体重の20~30%は筋肉。基礎代謝が低下し、リバウンドの最大要因になります。</p>
+                </div>
+                <!-- Card 2 -->
+                <div class="bg-surface p-8 rounded-3xl shadow-apple hover:shadow-apple-hover transition-shadow">
+                    <div class="w-12 h-12 bg-orange-100 text-orange-500 rounded-2xl flex items-center justify-center mb-6">
+                        <i data-lucide="frown" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">見た目の悪化</h3>
+                    <p class="text-textSub text-sm">筋肉ごと体重が減るため、痩せても締まりや張りがなく、姿勢を支える力も落ちてしまいます。</p>
+                </div>
+                <!-- Card 3 -->
+                <div class="bg-surface p-8 rounded-3xl shadow-apple hover:shadow-apple-hover transition-shadow">
+                    <div class="w-12 h-12 bg-blue-100 text-blue-500 rounded-2xl flex items-center justify-center mb-6">
+                        <i data-lucide="heart-pulse" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">健康リスク</h3>
+                    <p class="text-textSub text-sm">過度なカロリー制限は栄養不足を招き、体調不良や長期的な病気のリスクを高めます。</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: Optimal Method -->
+        <section id="method" class="scroll-mt-24">
+            <div class="bg-surface rounded-[2.5rem] p-8 md:p-12 shadow-apple">
+                <div class="max-w-3xl mx-auto">
+                    <div class="text-center mb-10">
+                        <h2 class="text-3xl font-bold tracking-tight mb-4">最適な運動法と量</h2>
+                        <p class="text-textSub">科学的に最も効果が出やすい平均的モデルは<br><strong class="text-primary font-bold">「週250分」を「5ヶ月以上」続けること</strong></p>
+                    </div>
+
+                    <div class="space-y-8">
+                        <!-- Concurrent Training -->
+                        <div class="bg-primary/5 border border-primary/20 rounded-3xl p-6 md:p-8">
+                            <div class="flex items-center gap-3 mb-4">
+                                <i data-lucide="zap" class="text-primary w-6 h-6"></i>
+                                <h3 class="text-xl font-bold text-primary">最も効果的なのは「コンカレントトレーニング」</h3>
+                            </div>
+                            <p class="text-sm md:text-base text-textMain leading-relaxed mb-6">
+                                有酸素運動と筋トレを組み合わせる方法が、ダイエットにおいて最も効果的です。<br>
+                                有酸素（脂肪燃焼）のデメリットである筋肉の減少を、筋トレ（体組成改善）で補います。
+                            </p>
+                            
+                            <div class="grid md:grid-cols-2 gap-4">
+                                <div class="bg-white p-5 rounded-2xl border border-gray-100">
+                                    <h4 class="font-bold flex items-center gap-2 mb-2"><i data-lucide="wind" class="w-4 h-4"></i> 有酸素運動</h4>
+                                    <p class="text-xs text-textSub">強度の目安：少し息が上がり「会話はできるが、歌は歌えない」レベル（早歩き等）。ただ歩くだけでは低カロリー消費で終わります。</p>
+                                </div>
+                                <div class="bg-white p-5 rounded-2xl border border-gray-100">
+                                    <h4 class="font-bold flex items-center gap-2 mb-2"><i data-lucide="dumbbell" class="w-4 h-4"></i> 筋力トレーニング</h4>
+                                    <p class="text-xs text-textSub">週2回。スクワットなど大きな筋肉を使う種目。筋肉痛がくる程度以上の負荷が必須です。</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Beginner Level -->
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 bg-green-100 text-green-600 rounded-full flex-shrink-0 flex items-center justify-center mt-1">
+                                <i data-lucide="leaf" class="w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-bold mb-2">時間が取れない初級者向け</h3>
+                                <p class="text-textSub text-sm mb-3">まずは「血糖値のコントロール」から。これだけでも脂肪蓄積を防ぐ効果があります。</p>
+                                <ul class="space-y-2">
+                                    <li class="flex items-center gap-2 font-medium bg-gray-50 px-4 py-2 rounded-lg text-sm">
+                                        <i data-lucide="check-circle-2" class="w-4 h-4 text-primary"></i> 食前にスクワット10回
+                                    </li>
+                                    <li class="flex items-center gap-2 font-medium bg-gray-50 px-4 py-2 rounded-lg text-sm">
+                                        <i data-lucide="check-circle-2" class="w-4 h-4 text-primary"></i> 食後にウォーキング10分
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Tips -->
+        <section id="tips" class="scroll-mt-24">
+            <h2 class="text-3xl font-bold tracking-tight mb-8 text-center">継続と成功の秘訣</h2>
+            <div class="grid md:grid-cols-2 gap-6">
+                <div class="bg-surface p-8 rounded-3xl shadow-apple">
+                    <h3 class="text-xl font-bold mb-4 flex items-center gap-2">
+                        <i data-lucide="clock" class="text-primary w-5 h-5"></i> タイミング
+                    </h3>
+                    <ul class="space-y-4 text-sm text-textSub">
+                        <li><strong>朝がおすすめ:</strong> 午前中(7〜9時)の運動は肥満リスクが低い傾向にあります。夜は予定が入りやすく継続率が下がりがちです。</li>
+                        <li><strong>空腹時神話の真実:</strong> 「空腹時の方が脂肪が燃える」は長期的には差がないことが証明されています。いつやるかより、しっかりこなせるかが重要です。</li>
+                        <li class="p-4 bg-primary/5 rounded-xl border border-primary/10 text-primary font-medium">
+                            💡 1日の予定で「運動」と「睡眠」を最優先でブロックしてください。
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="bg-surface p-8 rounded-3xl shadow-apple">
+                    <h3 class="text-xl font-bold mb-4 flex items-center gap-2">
+                        <i data-lucide="trending-up" class="text-primary w-5 h-5"></i> 停滞期を防ぐ
+                    </h3>
+                    <p class="text-sm text-textSub mb-4">
+                        数ヶ月で体がエネルギー消費を抑える防衛本能が働き、停滞期が来ます。「ピリオダイゼーション(期分け)」で打破しましょう。
+                    </p>
+                    <ul class="space-y-3 text-sm text-textSub">
+                        <li class="flex items-start gap-2">
+                            <i data-lucide="check" class="w-4 h-4 text-primary mt-0.5"></i>
+                            <div><strong>メニュー変更:</strong> 2〜3ヶ月に一度、運動の種類や強度を変え、体に新しい刺激を与えます。</div>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <i data-lucide="check" class="w-4 h-4 text-primary mt-0.5"></i>
+                            <div><strong>目標のシフト:</strong> 「体重」ではなく「心肺機能や筋力の向上」に目標を変えることで、結果的に脂肪減少がついてきます。</div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- References -->
+        <section id="references" class="pb-12">
+            <details class="group bg-surface rounded-2xl border border-gray-200 overflow-hidden shadow-sm">
+                <summary class="flex justify-between items-center font-medium cursor-pointer list-none p-6 text-lg hover:bg-gray-50 transition-colors">
+                    <span class="flex items-center gap-2"><i data-lucide="book-open" class="w-5 h-5 text-gray-400"></i> 出典・参考文献</span>
+                    <span class="transition-transform duration-300 group-open:rotate-180 text-gray-400">
+                        <i data-lucide="chevron-down"></i>
+                    </span>
+                </summary>
+                <div class="text-xs text-textSub px-6 pb-6 space-y-3 border-t border-gray-100 pt-6">
+                    <p>本レポートは、以下の科学的根拠・ガイドラインやメタアナリシス等の研究結果に基づき作成されています。</p>
+                    <ul class="list-disc pl-5 space-y-2 break-all">
+                        <li>厚生労働省:「健康づくりのための身体活動・運動ガイド2023」</li>
+                        <li>American College of Sports Medicine (ACSM): 肥満および体重再増加の予防に関する運動ガイドライン</li>
+                        <li>BMJ Open Sport & Exercise Medicine: ダイエット中の筋力トレーニングが筋肉量の維持と脂肪減少に与える影響に関するメタアナリシス</li>
+                        <li>PubMed / Taylor & Francis: コンカレントトレーニング(有酸素+筋トレ)の干渉効果の不在、および脂肪減少への影響を比較したメタアナリシス (2024年)</li>
+                        <li>PubMed/Obesity Reviews: 高強度インターバルトレーニング (HIIT)と中等度有酸素運動の運動後過剰酸素消費量(EPOC)の規模に関するメタアナリシス</li>
+                        <li>PubMed / World Obesity Federation:過体重・肥満者におけるサーキットトレーニングの減量効果に関するメタアナリシス</li>
+                        <li>University of Surrey: 運動のタイミング(食前・食後)と男女の脂肪燃焼・エネルギー代謝の特性に関する研究</li>
+                        <li>Harvard Health Publishing: 朝(午前7時〜9時)の運動と肥満リスク低下に関する調査報告</li>
+                        <li>PubMed: カロリー制限下での空腹時有酸素運動と食後有酸素運動による長期的な体組成変化の比較研究(両者に有意差なし)</li>
+                        <li>PubMed: 線形 (LP) および波状 (UP) ピリオダイゼーションが体組成改善や減量に与える影響に関する比較メタアナリシス</li>
+                        <li>Journal of Applied Physiology/PMC:運動誘発性のホルモン応答が筋繊維の修復と脂肪分解に果たす役割についての研究</li>
+                    </ul>
+                </div>
+            </details>
+        </section>
+
+    </main>
+
+    <footer class="bg-white border-t border-gray-200 mt-12 py-8 text-center text-sm text-textSub">
+        <p>© 2026 ダイエットの教科書.</p>
+    </footer>
+
+    <script>
+        // Initialize Icons
+        lucide.createIcons();
+    </script>
+</body>
+</html>
+
+
+```
